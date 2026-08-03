@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+
+<title>Citizen Login</title>
+
+</head>
+
+<body>
+
+<section class="sec">
+
+<h3>Please Sign In</h3>
+
+{% if step == "email" %}
+
+<form method="POST">
+
+<div class="input-group">
+<input type="email" name="email" class="mail" placeholder="Enter Email" required>
+</div>
+
+<button class="btn" type="submit" name="send_otp">
+Send OTP
+</button>
+
+</form>
+
+{% endif %}
+
+
+
+{% if step == "otp" %}
+
+<p>OTP sent to {{email}}</p>
+
+<form method="POST">
+
+<div class="input-group">
+<input type="text" name="otp" class="pass" placeholder="Enter OTP" required>
+</div>
+
+<button class="btn" type="submit" name="verify_otp">
+Verify OTP
+</button>
+
+</form>
+
+{% if error %}
+<p style="color:red;">{{error}}</p>
+{% endif %}
+
+{% endif %}
+
+</section>
+
+</body>
+</html>

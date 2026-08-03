@@ -1,0 +1,155 @@
+*{
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+.imga{
+    /* height: 400px;
+    width: 500px; */
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    padding: 50px;
+    /* margin-top: 10px;  */
+    background:
+    url("Green.jpg");
+    backdrop-filter: blur(30px);
+    background-repeat: no-repeat;
+    background-position: left ;
+   background-size: cover;
+   background-position: 100% 200%;
+   width:32rem;
+   min-height: 77vh; 
+    box-shadow:0 8px 32px rgba(0,0,0,0.4);
+border-radius: 40px 0 0 40px;
+
+   /* border-radius: 20px; */
+
+}
+.imga::before{
+    content: "";
+   background:
+    url("Green.jpg");
+    position: absolute;
+    filter: blur(8px);
+    inset: 0    ;
+    z-index: -1;
+}
+body{
+    /* background-color: black; */
+    /* background: linear-gradient(120deg,rgba(60, 18, 64, 0.889),rgba(48, 10, 52, 0.568),rgba(60, 18, 64, 0.889)); */
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    margin:0;
+    padding:20px;
+    color:rgb(0, 0, 0);
+}
+
+
+.sec{
+    background: white;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    /* border-radius:20px; */
+    border:1px solid rgba(255,255,255,0.2);
+
+    box-shadow:0 8px 32px rgba(0,0,0,0.4);
+
+    padding:40px;
+    width:32rem;
+
+    display:flex;
+    flex-direction:column;
+    flex-wrap: wrap;
+    gap:15px;
+    border-radius: 0 40px 40px 0;
+
+    /* transition:0.3s; */
+}
+
+/* .sec:hover{
+    transform:translateY(-5px);
+} */
+
+/* Form layout */
+
+.frm{
+    display:flex;
+    flex-direction:column;
+    flex-wrap: wrap;
+    gap:15px;
+    
+}
+
+/* Inputs */
+
+input,
+select,
+textarea{
+    padding:10px;
+    border-radius:8px;
+    border:1px solid rgba(0, 0, 0, 0.3);
+
+    background:rgba(255,255,255,0.1);
+    color:rgb(0, 0, 0);
+
+    width:100%;
+}
+
+/* Placeholder color */
+
+::placeholder{
+    color:rgb(10, 10, 10);
+}
+
+/* Button */
+
+button{
+    padding:10px;
+    border-radius:8px;
+
+    border:none;
+    background:rgba(255,255,255,0.2);
+    color:rgb(0, 0, 0);
+
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:rgba(255,255,255,0.35);
+}
+@keyframes fadeinscale{
+     0%{
+        opacity: 0;
+       transform: translateY(30px) scale(0.95);
+     }
+     50%{
+        opacity: 1;
+        transform: translateY(0) scale(1);
+     }
+}
+.imga h3{
+    font-weight: 200;
+     color: rgb(23, 53, 1);
+    font-size: 30px;
+     padding-top: 10px;
+    font-size: 30px;
+    /* padding-top: 10px; */
+    text-align: center;
+    animation: fadeinscale 5s ease forwards ;
+}
+.imga p{
+    font-weight: 200;
+    color: rgb(23, 53, 1);
+    font-size: 30px;
+     padding-top: 10px;
+    margin-bottom: 80px;
+    text-align: center;
+    animation: fadeinscale 3s ease forwards ;
+    /* animation-delay:0.3s; */
+}

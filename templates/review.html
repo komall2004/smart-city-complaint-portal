@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>City Review</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='review.css') }}">
+</head>
+
+<body>
+
+<section class="review-section">
+
+<h1>City Service Review</h1>
+<p>Tell us how satisfied you are with the city's response.</p>
+
+<form class="review-form">
+
+<label>Rate the city service</label>
+
+<select name="rating">
+<option value="1">⭐</option>
+<option value="2">⭐⭐</option>
+<option value="3">⭐⭐⭐</option>
+<option value="4">⭐⭐⭐⭐</option>
+<option value="5">⭐⭐⭐⭐⭐</option>
+</select>
+
+<textarea placeholder="Write your feedback here"></textarea>
+
+<button type="submit">Submit Review</button>
+
+</form>
+
+</section>
+
+</body>
+</html>

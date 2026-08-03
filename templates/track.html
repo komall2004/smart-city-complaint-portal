@@ -1,0 +1,100 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="stylesheet" href="{{ url_for('static', filename='track.css') }}">
+    <title>Document</title>
+</head>
+<body>
+<section class="track-section">
+
+<h1>Track Your Complaint</h1>
+
+<form action="/track" method="POST" class="track-form">
+<input type="text" class="tex" name="report_id" placeholder="Example: SC-20260412-1234">
+<button type="submit" class="sub">Track</button>
+</form>
+
+{% if report %}
+
+<div class="result-card">
+
+<h2>Complaint Details</h2>
+
+<p><b>Complaint ID:</b> {{report[1]}}</p>
+<p><b>Issue:</b> {{report[4]}}</p>
+<p><b>Description:</b> {{report[5]}}</p>
+<p><b>Location:</b> {{report[8]}}</p>
+<p><b>Status:</b> {{report[9]}}</p>
+<p><b>Priority:</b> {{report[10]}}</p>
+
+</div>
+
+{% elif report is not none %}
+
+<p style="color:red;">Complaint not found</p>
+
+
+{% endif %}
+
+</section>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='track.css') }}">
+    <title>Track Complaint</title>
+</head>
+
+<body>
+
+<section class="track-section">
+
+    <h1>Track Your Complaint</h1>
+
+    <form action="/track" method="POST" class="track-form">
+
+        <input
+            type="text"
+            class="tex"
+            name="report_id"
+            placeholder="Example: SC-20260412-1234"
+        >
+
+        <button type="submit" class="sub">
+            Track
+        </button>
+
+    </form>
+
+    {% if report %}
+
+    <div class="result-card">
+
+        <h2>Complaint Details</h2>
+
+        <p><b>Complaint ID:</b> {{ report[1] }}</p>
+
+        <p><b>Issue:</b> {{ report[4] }}</p>
+
+        <p><b>Description:</b> {{ report[5] }}</p>
+
+        <p><b>Location:</b> {{ report[8] }}</p>
+
+        <p><b>Status:</b> {{ report[9] }}</p>
+
+        <p><b>Priority:</b> {{ report[10] }}</p>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+</body>
+</html>

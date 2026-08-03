@@ -1,0 +1,175 @@
+*{
+   font-family: Arial, Helvetica, sans-serif;
+   font-size: 1rem;
+   
+}
+h2{
+   margin-left: 25px;
+   color: white;
+}
+.sidebar{
+   position:fixed;
+    top:0;
+    left:0;
+    width:220px;
+    height:100vh;
+    background:#111827;
+   }
+.sidebar li{
+    margin-bottom:12px;
+}
+.sidebar ul{
+   padding: 20px;
+   list-style: none;
+   display: flex;
+   flex-direction: column;
+   flex-wrap: wrap;
+}
+.sidebar ul li {
+   padding: 6px;
+   text-decoration: none;
+   list-style: none;
+}
+.sidebar ul li a{
+   text-decoration: none;
+   list-style: none;
+   color: white;
+}
+table{
+width:100%;
+border-collapse: collapse;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+    border:1px solid #d1d5db;
+}
+
+th,
+td{
+   padding:15px;
+    vertical-align:top;
+    border:1px solid #d1d5db;
+}
+
+th{
+    margin-left: 50px; 
+padding:10px;
+text-align:left;
+background:#111827;
+  backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(10px);
+color:white;
+border: hidden;
+/* border-radius: 10px; */
+}
+
+tr:nth-child(even){
+   
+background:#f2f2f2;
+}
+.content{
+   margin-left:250px;
+   overflow-x:auto;
+    /* padding:30px;  */
+    margin-top:20px;
+}
+.hi{
+   padding: 2px;
+   margin-right: 2px;
+   border-radius: 1px;
+}
+form h3{
+   margin-left: 28px;
+   color: white;
+}
+input{
+   border-radius: 10px;
+}
+textarea{
+   border-radius: 10px;
+}
+.hi1{
+    padding: 5px;
+   margin: 5px;
+   border-radius: 1px;
+}
+td button{
+
+padding:5px 10px;
+
+border:none;
+
+border-radius:6px;
+
+background:#22c55e;
+
+color:white;
+
+cursor:pointer;
+
+margin-top:5px;
+
+}
+
+td button:hover{
+
+background:#16a34a;
+
+}
+.sidebar input,
+.sidebar textarea{
+
+width:100%;
+
+padding:8px 10px;
+
+border-radius:8px;
+
+border:1px solid rgba(255,255,255,0.3);
+
+background:rgba(255,255,255,0.1);
+
+color:white;
+
+outline:none;
+
+box-sizing:border-box;
+
+margin-bottom:10px;
+
+}
+.sidebar button{
+
+width:100%;
+
+padding:8px;
+
+border-radius:8px;
+
+border:1px solid rgba(255,255,255,0.25);
+
+background:rgba(255,255,255,0.08);
+
+backdrop-filter:blur(8px);
+-webkit-backdrop-filter:blur(8px);
+
+color:white;
+
+cursor:pointer;
+
+transition:all 0.3s ease;
+
+}
+
+/* Hover effect */
+
+.sidebar button:hover{
+
+background:rgba(255,255,255,0.18);
+
+transform:translateY(-1px);
+
+box-shadow:0 4px 12px rgba(0,0,0,0.3);
+
+}

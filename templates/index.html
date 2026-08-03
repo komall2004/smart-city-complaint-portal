@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+    
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+    <title>Page Title</title>
+    <meta name='viewport' content='width=device-width, initial-scale=1'>
+    <link rel="stylesheet" href="{{ url_for('static', filename='try.css') }}">  
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <script src='main.js'></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav id="navbar">
+            <div class="left-links">
+                <ul>
+               <li><i class="fa fa-home"></i><a href="/">{{text.home}}</a></li>
+<!-- <li><i class="fa fa-exclamation-triangle"></i><a href="/report">{{text.report}}</a></li> -->
+<li><i class="fa fa-search"></i><a href="/track">{{text.track}}</a></li>
+{% if session.get("user") %}
+
+<li>
+<i class="fa fa-user"></i>
+<span>Welcome {{ session.get("user").split('@')[0] }}</span>
+</li>
+
+<li>
+<i class="fa fa-sign-out"></i>
+<a href="/logout">Logout</a>
+</li>
+
+{% else %}
+
+<li>
+<i class="fa fa-user"></i>
+<a href="/login">{{text.login}}</a>
+</li>
+
+{% endif %}
+                <!-- <li><i class="fa fa-shield"></i><a href="#">Admin</a></li> -->
+                </ul>
+                </div>
+               <div class="lang-select">
+    <select onchange="changeLanguage(this.value)">
+<option value="en" {{'selected' if session.get('lang')=='en' else ''}}>English</option>
+<option value="hi" {{'selected' if session.get('lang')=='hi' else ''}}>हिंदी</option>
+<option value="pa" {{'selected' if session.get('lang')=='pa' else ''}}>ਪੰਜਾਬੀ</option>
+</select>
+</div>     
+        </nav>
+</header>
+ <section class="hero">
+   <h1>{{text.welcome}}</h1>
+   <h2>{{text.title}}</h2>
+   <p>{{text.subtitle}}</p>
+   
+    <!-- <div class="action">
+        <a href="/report">
+    <button id="pribtn" class="pri-btn"> Start Reporting </button>
+    </a> -->
+
+    <!-- <p>Or</p>
+    <button id="secbtn" class="sec-btn">Track complaint</button>
+    </div> -->
+</section>
+<section class="sec1">
+  <div class="workss">
+   <p class="he">{{text.how}}</p>
+    <div class="steps">
+    <div id="card1" onclick="location.href='/report'">{{text.step1}}</div>
+<div id="card2"  onclick="location.href='/review'">{{text.step2}}</div>
+<div id="card3" onclick="location.href='/track'">{{text.step3}}</div>
+  </div>
+</div>
+</section>
+
+<section class="sec2">
+<div class="issue">
+    <h2>{{text.c}}</h2>
+    <div class="issue-grid">
+
+<div class="issue-card" onclick="selectIssue('Potholes')">{{text.p}}</div>
+<div class="issue-card" onclick="selectIssue('Garbage')">{{text.g}}</div>
+<div class="issue-card">{{text.b}}</div>
+<div class="issue-card">{{text.w}}</div>
+<div class="issue-card">{{text.t}}</div>
+<div class="issue-card">{{text.r}}</div>
+</div>
+</section>
+
+<section class="cta">
+
+<h2>{{text.h}}</h2>
+
+<p>{{text.y}}.</p>
+<a href="/report">
+<button class="primary-btn">Start Reporting</button>
+</a>
+</section>
+<footer class="foot">
+    <p>{{text.ci}}</p>
+    <p>Contact us at : smartcity@gmail.com</p>
+    <p>Privacy Policy</p>
+    <p>Terms</p>
+</footer>
+    
+     
+</body>
+
+<script>
+let selectedIssue = "{{issue}}";
+
+if(selectedIssue){
+    document.querySelector('select[name="issue"]').value = selectedIssue;
+}
+</script>
+<script>
+function selectIssue(issue){
+    window.location.href = "/report?issue=" + encodeURIComponent(issue);
+}
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+let reportId = "{{ report_id | default('') }}";
+
+if(reportId){
+alert("Report submitted successfully!\nYour Report ID: " + reportId);
+}
+
+});
+</script>
+<script>
+function changeLanguage(lang){
+    window.location.href = "/set-language/" + lang;
+}
+</script>
+
+</html>

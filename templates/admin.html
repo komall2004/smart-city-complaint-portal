@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+    <title>Document</title>
+</head>
+<body>
+   
+   <div class="sidebar">
+     <h2>Admin Dashboard</h2>
+    <ul>
+       <li><a href="/admin/dashboard">Dashboard</a></li>
+       <li><a href="/admin/all">All Reports</a></li>
+      <li><a href="/admin/pending">Pending Issues</a></li>
+      <li><a href="/admin/resolved">Resolved Issues</a></li>
+      <li><a href="/admin/logout">Logout</a></li>
+    </ul>
+    
+  <form action="/admin/send-message" method="POST">
+    <h3>Send message</h3>
+
+    <div class="hi">
+        <input type="email" name="email" placeholder="Email" required>
+    </div>
+
+    <div class="hi1">
+        <textarea name="message" placeholder="Write message" rows="4" required></textarea>
+    </div>
+
+    <button type="submit">Send</button>
+</form>
+     </div>
+
+<div class="content">
+<table border="1">
+
+<tr class="tablee">
+<th>Report ID</th>
+<th>Name</th>
+<th>Email</th>
+<th>Issue</th>
+<th>Description</th>
+<th>Location</th>
+<th>Status</th>
+<th>Priority</th>
+<th>Image</th>
+<th>Confidence</th>
+<th>Timestamp</th>
+</tr>
+
+{% for report in reports %}
+
+<tr>
+
+<td>{{report[1]}}</td>
+<td>{{report[2]}}</td>
+<td>{{report[3]}}</td>
+<td>{{report[4]}}</td>
+<td>{{report[5]}}</td>
+<td>{{report[8]}}</td>
+<td>{{report[9]}}
+   {% if report[9] != "Resolved" %}
+
+<form action="/admin/resolve/{{report[1]}}" method="POST">
+<button type="submit">Resolve</button>
+</form>
+
+{% endif %}
+
+</td>
+<td>{{ report[10] }}</td>
+
+<td>
+    {% if report[12] %}
+        <a href="{{ url_for('uploaded_file', filename=report[12]) }}" target="_blank">
+            View Image
+        </a>
+    {% else %}
+        No Image
+    {% endif %}
+</td>
+
+<td>{{ "%.2f"|format(report[11]) }}%</td>
+
+<td>
+    {% if report[13] %}
+        {{ report[13] }}
+    {% else %}
+        Not available
+    {% endif %}
+</td>
+</tr>
+
+{% endfor %}
+
+</table>
+</body>
+</html>

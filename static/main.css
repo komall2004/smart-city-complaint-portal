@@ -1,0 +1,423 @@
+*{
+     font-family: Arial, Helvetica, sans-serif;
+}
+/* body{
+    font-family: Arial, Helvetica, sans-serif;
+    height: 115vh;
+    background: linear-gradient(rgb(0,0,0,0.5),rgba(0,0,0,0.3)),
+    url("sustainable-cityscape-eco-friendly-urban-development-with-clean-green-architecture_994764-106402.avif");
+    color: white;
+    background-repeat: no-repeat;
+    min-width: 100%;
+    background-size: cover;
+    margin: 0;
+    padding: 0; 
+    display: flex;
+    flex-direction: column; 
+} */
+body{
+    margin:0;
+    padding:0;
+    font-family:'Poppins',sans-serif;
+    background:#f4f6f9;
+    color:#333;
+}
+body h1{
+    text-align: center;
+}
+body h2{
+    text-align: center;
+} 
+body p{
+    text-align: center;
+    font-size: 1rem;
+}
+
+#navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 60px;
+    background:#ffffff;
+    box-shadow:0 4px 15px rgba(0,0,0,0.1);
+}
+
+.left-links{
+    display:flex;
+    align-items:center;
+    gap:40px;
+}
+
+.left-links h2{
+    color:#2563eb;
+}
+
+#navbar ul{
+    display:flex;
+    gap:25px;
+}
+
+#navbar li{
+    list-style:none;
+}
+
+#navbar a{
+    text-decoration:none;
+    color:#333;
+    font-weight:500;
+}
+
+.lang-select select{
+    padding:10px;
+    border-radius:8px;
+}
+/* #navbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    background-color: rgba(0,0,0,0.5);
+    min-width: 100%;
+}
+#navbar li{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: wheat;
+}
+#navbar .left-links ul{
+    list-style: none;
+   margin: 0;
+   padding: 10px;
+   display: flex;
+} 
+#navbar .left-links ul li{
+    text-decoration: none;
+    list-style: none;
+    padding: 10px;
+    font-size: 1.1rem;
+}
+#navbar .left-links ul li a{
+    text-align: center;
+    text-decoration: none;
+    color:wheat;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.1rem;
+} */
+/* .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 90%;
+    min-height: 400px;
+    margin: 20px auto 0;
+    padding: 10px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+} */
+
+.hero{
+    min-height:500px;
+    background:
+    linear-gradient(rgba(0,0,0,0.5),
+    rgba(0,0,0,0.5)),
+    url("sustainable-cityscape-eco-friendly-urban-development-with-clean-green-architecture_994764-106402.avif");
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    color:white;
+    text-align:center;
+
+    padding:40px;
+}
+
+.hero h1{
+    font-size:55px;
+}
+
+.hero h2{
+    font-size:35px;
+}
+
+.hero p{
+    max-width:700px;
+}
+
+.action{
+    text-align: center;
+}
+.action button{
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0,0,0.1,0.8);
+    border-radius: 50px;
+    transition: #000000 0.2s ease;
+    height: 40px;
+    opacity: 0;
+    animation: fadeInUp 2s ease forwards;
+    animation-delay: 0.5s;
+
+} 
+.action p{
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.1rem;
+}
+.action button:hover{
+    color:#202411;
+    transform: translateY(2px) scale(0.95) ;
+}
+.action button:active{
+    transform: scale(0.8);
+}
+.he{
+    text-align: center;
+}
+.workss{
+    padding: 20px 20px;
+    text-align: center;
+    font-size: 0.95rem;
+    opacity: 0.9;
+}
+
+/* .steps{
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 25px;
+    font-size: 1.1rem;
+    gap: 10px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+#card1{
+    box-shadow: 0 6px 20px #ebebebc6;
+    width: 200px;
+    height: 50px; 
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    background-color: rgba(0,0,0,0.6);
+    border-radius: 100px;
+    cursor: pointer;
+    transition:#202411 0.3s ease;
+    gap: 8px;
+}
+#card2{
+    box-shadow: 0 6px 20px#ebebebc6;
+    width: 200px;
+    height: 50px; 
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    background-color: rgba(0,0,0,0.6);
+    border-radius: 100px;
+    cursor: pointer;
+    transition:#202411 0.3s ease;
+    gap: 8px;
+}
+#card3{
+    box-shadow: 0 6px 20px #ebebebc6;
+    width: 200px;
+    height: 50px; 
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    gap: 8px;
+    background-color: rgba(0,0,0,0.6);
+    border-radius: 100px;
+    cursor: pointer;
+    transition:#000000 0.3s ease;
+} */
+.steps{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+}
+
+#card1,
+#card2,
+#card3{
+    width:180px;
+    height:100px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border-radius:20px;
+
+    background:white;
+    color:#333;
+
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+
+    cursor:pointer;
+}
+#card1:hover{
+    transform: translate(-2px,2px);
+     box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+#card2:hover{
+    transform: translate(-2px,2px);
+     box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+#card3:hover{
+    transform: translate(-2px,2px);
+     box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+.foot{
+    color: #000000;
+    font-size: 50 px;
+    font-weight: 800;
+    /* border: hidden; */
+     text-shadow: 0px 4px 8px rgba(255, 255, 255, 0.9);
+}
+.pri-btn{
+      background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.3);
+    backdrop-filter: blur(5px);
+    border-radius: 50px;
+    color: white;
+}
+.pri-btn:hover{
+  background: rgba(255,255,255,0.2);
+    color: black;
+}
+.sec-btn {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.3);
+    backdrop-filter: blur(5px);
+    border-radius: 50px;
+    color: white;
+}
+
+.sec-btn:hover {
+     background: rgba(255,255,255,0.2);
+    color: black;
+}
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero h1 {
+    animation: fadeInUp 1s ease forwards;
+}
+
+.hero h2 {
+    animation: fadeInUp 1.3s ease forwards;
+}
+
+.hero p {
+    animation: fadeInUp 1.6s ease forwards;
+}
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* .steps {
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.3);
+    backdrop-filter: blur(10px); 
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    opacity: 0;
+    animation: fadeInScale 0.8s ease forwards;
+}
+.issue{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+} */
+/* .issue-card{
+    border: solid black  2px;
+    padding: 25px;
+    
+} */
+
+.issue{
+    padding:60px 40px;
+}
+
+.issue-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 180px);
+    justify-content:center;
+    gap:25px;
+}
+
+.issue-card{
+    width:180px;
+    height:180px;
+    padding:20px;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:15px;
+
+    background:white;
+    color:#333;
+
+    border-radius:20px;
+
+    box-shadow:0 8px 25px rgba(0,0,0,0.1);
+
+    transition:0.3s ease;
+}
+
+.issue-card:hover{
+    transform:translateY(-8px);
+}
+
+.issue-card i{
+    font-size:32px;
+    color:#2563eb;
+}
+
+.issue-card p{
+    font-size:18px;
+    margin:0;
+    text-align:center;
+}
+.foot{
+    background:#111827;
+    color:white;
+    padding:40px;
+    margin-top:50px;
+}

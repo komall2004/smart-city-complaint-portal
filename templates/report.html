@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='report.css') }}">
+    <title>Document</title>
+</head>
+
+</script>
+<body>
+    <div class="imga">
+        <h3>{{text.welcome}}</h3>
+        <p>Your First Step Towards A Better City </p>
+         <!-- <img class="imagee" src="{{ url_for('static', filename='image.jpg') }}" alt="image"> -->
+
+    
+        </div>
+<section class="sec">
+    <form class="frm" action="/submit" method="POST" enctype="multipart/form-data">
+   
+        <input type="text" name="fname" placeholder="Name" required>
+       
+        <input type="email" name="email" placeholder="Email">
+    
+        <label for="issue">Select your issue:</label>
+    <select class="opts",name="issue">
+        <option>Pathole</option>
+        <option>Street light not working</option>
+        <option>Garbage overflow</option>
+        <option>Water leakage</option>
+        <option>Road damage</option>
+        <option>Other</option>
+    </select>
+
+<textarea name="description" class="texts" placeholder="Descibe the issue:" rows="4"></textarea>     
+     <input type="tel" name="number:" placeholder="Phone number">
+     <label for="image">Upload an image (optional):</label>
+     <input type="file" id="image" name="image" accept="image/*" placeholder="Upload an image (optional):">
+
+<button type="button" onclick="getLocation()">Detect My Location</button>
+<p id="address" style="margin-top:10px; color:#00bcd4;"></p>
+<input type="hidden" name="latitude" id="lat">
+<input type="hidden" name="longitude" id="lng">
+<input type="hidden" name="address" id="fullAddress">
+     <button type="submit">Submit</button>
+
+     </form>
+     </section>
+   
+</body>
+<script>
+
+function getLocation() {
+
+document.getElementById("address").innerText = "Detecting location...";
+
+if (navigator.geolocation) {
+navigator.geolocation.getCurrentPosition(showPosition);
+} 
+else {
+document.getElementById("address").innerText = "Geolocation not supported";
+}
+
+}
+
+function showPosition(position) {
+
+let lat = position.coords.latitude;
+let lon = position.coords.longitude;
+
+document.getElementById("lat").value = lat;
+document.getElementById("lng").value = lon;
+
+getAddress(lat, lon);
+
+}
+
+function getAddress(lat, lon){
+
+fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`)
+.then(response => response.json())
+.then(data => {
+
+let address = data.display_name;
+
+document.getElementById("address").innerText = "📍 " + address;
+
+document.getElementById("fullAddress").value = address;
+
+});
+
+}
+
+</script>
+
+
+</html>
