@@ -13,21 +13,15 @@ vectorizer = joblib.load(vectorizer_path)
 
 def clean_text(text):
     text = text.lower()
-    text = re.sub(r"[^a-zA-Z0-9 ]"," ",text)
-    text = re.sub(r"\s+"," ",text)
+    text = re.sub(r"[^a-zA-Z0-9 ]", " ", text)
+    text = re.sub(r"\s+", " ", text)
     return text
 
 
-from textblob import TextBlob
-
 def predict_category(text):
+    cleaned_text = clean_text(text)
 
-    corrected_text = str(TextBlob(text).correct())
-    print("Corrected:", corrected_text)
-
-    corrected_text = clean_text(corrected_text)
-
-    vector = vectorizer.transform([corrected_text])
+    vector = vectorizer.transform([cleaned_text])
 
     category = model.predict(vector)[0]
     confidence = model.predict_proba(vector).max() * 100
